@@ -1,0 +1,40 @@
+type Farm @table {
+  name: String!
+  location: String!
+  address: String
+  sizeInAcres: Float
+}
+
+type Zone @table {
+  name: String!
+  farm: Farm!
+}
+
+type Sensor @table {
+  type: String!
+  lastReadValue: Float!
+  batteryLevel: Float
+  modelNumber: String
+  zone: Zone!
+}
+
+type AlertRule @table {
+  metricType: String!
+  thresholdValue: Float!
+  operator: String!
+  sensor: Sensor!
+}
+
+type AlertEvent @table {
+  timestamp: Timestamp!
+  message: String!
+  severity: String!
+  sensor: Sensor!
+  alertRule: AlertRule!
+}
+
+type Notification @table {
+  status: String!
+  sentAt: Timestamp!
+  alertEvent: AlertEvent!
+}

@@ -1,0 +1,32 @@
+mutation CreateFarm($name: String!, $location: String!) @auth(level: USER) {
+  farm_insert(data: { name: $name, location: $location })
+}
+
+mutation AddSensor($type: String!, $lastReadValue: Float!, $zoneId: UUID!) @auth(level: USER) {
+  sensor_insert(data: { type: $type, lastReadValue: $lastReadValue, zoneId: $zoneId })
+}
+
+query GetFarmZones($farmId: UUID!) @auth(level: USER) {
+  zones(where: { farmId: { eq: $farmId } }) {
+    name
+    sensors_on_zone {
+      type
+      lastReadValue
+    }
+  }
+}
+
+query ListAlerts @auth(level: USER) {
+  alertEvents(orderBy: [{ timestamp: DESC }], limit: 50) {
+    message
+    severity
+    timestamp
+    sensor {
+      type
+    }
+    alertRule {
+      metricType
+      thresholdValue
+    }
+  }
+}
